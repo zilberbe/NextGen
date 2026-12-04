@@ -12,7 +12,7 @@ Set up the repository, tooling and pipelines so that every later milestone start
 
 - [x] Node 26 LTS installed (replaces Node 16) and pnpm installed globally; pnpm switches itself to the version in the `packageManager` field
 - [x] Android Studio with an Android SDK, an emulator image (API 37, x86_64) and JDK 17
-- [ ] `ANDROID_HOME` set to the SDK, and `platform-tools` and `emulator` on `PATH` (Expo and Gradle need them)
+- [x] `ANDROID_HOME` set to the SDK, and `platform-tools` and `emulator` on `PATH` (Expo and Gradle need them)
 - [ ] Maestro CLI installed and running against the local emulator
 - [ ] Docker for a local Postgres (optional)
 
