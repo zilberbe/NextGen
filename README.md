@@ -25,7 +25,7 @@ These are added during M0; until then the workspace is empty.
 
 - Node 26 LTS (see `.nvmrc`)
 - pnpm: `npm install -g pnpm`. It switches itself to the version pinned in the `packageManager` field of `package.json`.
-- For the mobile app: Android Studio with an Android SDK, an API 34 x86_64 emulator image and JDK 17
+- For the mobile app: Android Studio with an Android SDK, an API 37 x86_64 emulator image and JDK 17, with `ANDROID_HOME` set and the SDK's `platform-tools` and `emulator` on `PATH`
 - For E2E: the Maestro CLI
 - Optional: Docker, for a local Postgres
 
