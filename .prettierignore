@@ -1,0 +1,13 @@
+# Generated or managed by tools
+pnpm-lock.yaml
+**/generated/
+
+# Build output
+**/dist/
+**/build/
+coverage/
+e2e/.output/
+.expo/
+
+# Docs are edited by hand; formatting would rewrap the spec and plan
+docs/**/*.md
