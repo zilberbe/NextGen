@@ -2,7 +2,8 @@
 // module, target and lib: the server needs NodeNext, and mobile also extends
 // expo/tsconfig.base (TypeScript accepts an array in "extends"). Emit is also left
 // to each workspace: set "noEmit": true where tsc only typechecks (mobile, Vitest-only
-// packages), and outDir where it builds (the server).
+// packages), and outDir where it builds (the server). ESLint's type-aware rules need every
+// .ts file in some tsconfig, so each workspace also includes its *.config.ts files.
 {
   "compilerOptions": {
     "strict": true,
