@@ -33,11 +33,13 @@ Each section below is roughly one pull request, in the suggested order. Each one
 
 ### 2. TypeScript, lint and format
 
-- [ ] Shared `tsconfig.base.json` with `strict: true`, and a `tsconfig.json` in each workspace that extends it
-- [ ] ESLint (flat config) with the TypeScript, React and React Native rules
-- [ ] Lint rule that bans `left`/`right` style props (`marginLeft`, `paddingRight`, `left:` and so on) in favor of `start`/`end`
-- [ ] Prettier config; ESLint and Prettier do not fight each other (`eslint-config-prettier`)
-- [ ] Optional: a pre-commit hook (lint-staged) for formatting only. CI is the real gate.
+- [x] Shared `tsconfig.base.json` with `strict: true`. Each workspace's `tsconfig.json` extends it and is added with that workspace (items 3–6).
+- [x] ESLint (flat config) with the TypeScript and React rules. The React Native and Expo rules (`eslint-config-expo`) come with `apps/mobile` in item 6.
+- [x] Lint rule that bans `left`/`right` style props (`marginLeft`, `paddingRight`, `left:` and so on) in favor of `start`/`end`, tested in `scripts/rtl-lint.test.mjs`
+- [x] Prettier config; ESLint and Prettier do not fight each other (`eslint-config-prettier`). `docs/**/*.md` is left out so the spec and plan are not rewrapped.
+- [ ] Optional: a pre-commit hook (lint-staged) for formatting only. Skipped for now; CI is the real gate.
+
+ESLint stays on 9.x and TypeScript on 6.0.x for now: `eslint-plugin-react` and `eslint-config-expo` do not support ESLint 10 yet, and `typescript-eslint` does not support TypeScript 7.
 
 **Acceptance:** `pnpm lint` and `pnpm format:check` pass, and a file with `marginLeft` fails lint.
 
