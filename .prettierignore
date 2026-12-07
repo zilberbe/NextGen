@@ -1,13 +1,7 @@
-# Generated or managed by tools
-pnpm-lock.yaml
-**/generated/
+# Prettier 3 also skips everything in .gitignore (build output, coverage, .expo, ...).
 
-# Build output
-**/dist/
-**/build/
-coverage/
-e2e/.output/
-.expo/
+# Managed by pnpm
+pnpm-lock.yaml
 
 # Docs are edited by hand; formatting would rewrap the spec and plan
 docs/**/*.md

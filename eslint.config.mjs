@@ -31,24 +31,30 @@ export const PHYSICAL_STYLE_KEYS = {
   borderBottomRightRadius: "borderBottomEndRadius",
 };
 
+// Only keys written in object literals (style objects). Destructuring such as
+// `const { left, right } = useSafeAreaInsets()` and computed keys like `{ [left]: x }` are fine:
+// safe-area insets and layout measurements are physical and have no start/end form.
+const STYLE_KEY = "ObjectExpression > Property[computed=false]";
+
 const rtlRestrictions = Object.entries(PHYSICAL_STYLE_KEYS).flatMap(([key, logical]) => {
   const message = `Use "${logical}" instead of "${key}" so the layout flips in RTL (Hebrew).`;
   return [
-    { selector: `Property > Identifier.key[name="${key}"]`, message },
-    { selector: `Property > Literal.key[value="${key}"]`, message },
+    { selector: `${STYLE_KEY} > Identifier.key[name="${key}"]`, message },
+    { selector: `${STYLE_KEY} > Literal.key[value="${key}"]`, message },
   ];
 });
 
 export default defineConfig(
   {
+    // Build output is scoped like .gitignore, so a source folder named build or dist is still linted.
     ignores: [
-      "**/node_modules/",
-      "**/dist/",
-      "**/build/",
+      "apps/*/dist/",
+      "apps/*/build/",
+      "packages/*/dist/",
+      "packages/*/build/",
+      "apps/mobile/android/",
       "**/coverage/",
-      "**/generated/",
       "**/.expo/",
-      "**/android/",
       "e2e/.output/",
     ],
   },
@@ -71,7 +77,11 @@ export default defineConfig(
     files: TS_FILES,
     languageOptions: {
       parserOptions: {
-        projectService: true,
+        projectService: {
+          // Config files (vitest.config.ts, app.config.ts, ...) are usually outside a
+          // workspace's tsconfig "include"; lint them with a default project instead of failing.
+          allowDefaultProject: ["*.config.ts", "apps/*/*.config.ts", "packages/*/*.config.ts"],
+        },
         tsconfigRootDir: import.meta.dirname,
       },
     },

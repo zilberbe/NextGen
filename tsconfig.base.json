@@ -1,6 +1,8 @@
 // Shared compiler options. Each workspace extends this file and sets its own
 // module, target and lib: the server needs NodeNext, and mobile also extends
-// expo/tsconfig.base (TypeScript accepts an array in "extends").
+// expo/tsconfig.base (TypeScript accepts an array in "extends"). Emit is also left
+// to each workspace: set "noEmit": true where tsc only typechecks (mobile, Vitest-only
+// packages), and outDir where it builds (the server).
 {
   "compilerOptions": {
     "strict": true,
@@ -11,7 +13,6 @@
     "isolatedModules": true,
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
-    "skipLibCheck": true,
-    "noEmit": true
+    "skipLibCheck": true
   }
 }
