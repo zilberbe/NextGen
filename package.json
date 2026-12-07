@@ -16,6 +16,7 @@
     "test": "pnpm run check:workspace-scripts && node --test scripts/ && pnpm -r --if-present run test"
   },
   "devDependencies": {
+    "@eslint/compat": "^2.1.1",
     "@eslint/js": "^9.39.5",
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.1.9",
