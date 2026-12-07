@@ -17,6 +17,13 @@ const SERVER_FILE = "apps/server/src/rtl-lint-sample.js";
 async function restrictedSyntaxMessages(code, filePath) {
   const [result] = await eslint.lintText(code, { filePath });
   assert.ok(result, "ESLint returned no result");
+  // A parse or config error has no ruleId; without this check the "no errors" cases would pass
+  // even if ESLint never linted the code.
+  assert.deepEqual(
+    result.messages.filter((m) => m.fatal),
+    [],
+    "ESLint could not lint the sample",
+  );
   return result.messages.filter((m) => m.ruleId === "no-restricted-syntax");
 }
 
@@ -51,6 +58,30 @@ describe("RTL lint rule", () => {
   it("does not flag horizontal shorthands", async () => {
     const messages = await restrictedSyntaxMessages(
       `export const style = { marginHorizontal: 8, paddingHorizontal: 4 };\n`,
+      MOBILE_FILE,
+    );
+    assert.deepEqual(messages, []);
+  });
+
+  it("rejects keys in inline style props", async () => {
+    const messages = await restrictedSyntaxMessages(
+      `export const el = <View style={{ paddingRight: 4 }} />;\n`,
+      "apps/mobile/src/rtl-lint-sample.jsx",
+    );
+    assert.equal(messages.length, 1);
+  });
+
+  it("does not flag destructuring (safe-area insets have no start/end form)", async () => {
+    const messages = await restrictedSyntaxMessages(
+      `const insets = { top: 0, bottom: 0 };\nexport const { left, right: r } = insets;\n`,
+      MOBILE_FILE,
+    );
+    assert.deepEqual(messages, []);
+  });
+
+  it("does not flag computed keys", async () => {
+    const messages = await restrictedSyntaxMessages(
+      `const left = "a";\nexport const map = { [left]: 1 };\n`,
       MOBILE_FILE,
     );
     assert.deepEqual(messages, []);
