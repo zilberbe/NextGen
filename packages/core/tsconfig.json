@@ -1,12 +1,19 @@
 // Source-only package: no build step. The app (Metro) and the server import the TypeScript
 // source through "exports" in package.json, so tsc only typechecks here.
+//
+// NodeNext rules so the same files also run under Node's built-in type stripping (the server):
+// relative imports need an explicit extension, and it is ".ts", because Node does not map ".js"
+// to a .ts file. erasableSyntaxOnly bans syntax Node cannot strip (enums, namespaces, parameter
+// properties).
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "target": "ES2023",
     "lib": ["ES2023"],
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
     "noEmit": true
   },
   "include": ["src", "vitest.config.ts"]
