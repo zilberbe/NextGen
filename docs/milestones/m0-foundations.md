@@ -80,6 +80,7 @@ ESLint stays on 9.x and TypeScript on 6.0.x for now: `eslint-plugin-react` and `
 - [ ] Script and CI check that the `en` and `he` key sets match
 - [ ] `testID`s on the placeholder screen for Maestro
 - [ ] React Native Testing Library set up with one component test
+- [ ] Check that the Android build can use `@nextgen/core`: the app imports it and creates a `ts-fsrs` `DefaultScheduler` on the device. `DefaultScheduler` loads its model with a dynamic `import()`, which Vitest handles but Metro and Hermes have not been tried with. Jest component tests do not prove this; it needs the real APK (for example, checked by the Maestro flow in item 7).
 - [ ] Local Android build without EAS (`expo prebuild` + Gradle `assembleRelease` or a debug build), so CI can build an APK without cloud credentials
 - [ ] Debug-only way to start in Hebrew (launch argument or deep link) so E2E can run both languages
 

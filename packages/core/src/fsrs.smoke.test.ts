@@ -8,7 +8,8 @@ const now = new Date("2026-12-17T08:00:00.000Z");
 
 describe("ts-fsrs smoke test", () => {
   it("schedules a new card after its first review", async () => {
-    const scheduler = await DefaultScheduler({ enableFuzz: false });
+    // The model is named explicitly, so a library update cannot switch it without a code change.
+    const scheduler = await DefaultScheduler({ version: "FSRS-7", enableFuzz: false });
     const card = scheduler.newCard({ now });
 
     const good = scheduler.review({ card, grade: Rating.Good, now }).card;
