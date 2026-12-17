@@ -14,7 +14,7 @@ Set up the repository, tooling and pipelines so that every later milestone start
 - [x] Android Studio with an Android SDK, an emulator image (API 37, x86_64) and JDK 17
 - [x] `ANDROID_HOME` set to the SDK, and `platform-tools` and `emulator` on `PATH` (Expo and Gradle need them)
 - [x] Maestro CLI installed and running against the local emulator
-- [ ] Docker for a local Postgres (optional)
+- [x] Docker for a local Postgres (optional)
 
 ## Work breakdown
 
