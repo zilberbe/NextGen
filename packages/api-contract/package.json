@@ -1,0 +1,22 @@
+{
+  "name": "@nextgen/api-contract",
+  "version": "0.0.0",
+  "private": true,
+  "description": "OpenAPI contract between the app and the server, and the TypeScript types generated from it",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./openapi.yaml": "./openapi.yaml"
+  },
+  "scripts": {
+    "generate": "openapi-typescript openapi.yaml -o src/schema.ts",
+    "check:generated": "openapi-typescript openapi.yaml -o src/schema.ts --check",
+    "lint:contract": "redocly lint openapi.yaml",
+    "test": "pnpm run lint:contract && pnpm run check:generated",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@redocly/cli": "^2.99.0",
+    "openapi-typescript": "^7.13.0"
+  }
+}

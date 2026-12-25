@@ -12,6 +12,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check:workspace-scripts": "node scripts/check-workspace-scripts.mjs typecheck test",
+    "contract:generate": "pnpm --filter @nextgen/api-contract run generate",
+    "contract:check": "pnpm --filter @nextgen/api-contract run test",
     "typecheck": "pnpm run check:workspace-scripts && pnpm -r --if-present run typecheck",
     "test": "pnpm run check:workspace-scripts && node --test scripts/ && pnpm -r --if-present run test"
   },

@@ -4,3 +4,9 @@ packages:
 
 # Fail install when Node does not match engines.node (Node 26 LTS)
 engineStrict: true
+
+# openapi-typescript 7 declares TypeScript 5 as its peer. It is used here with TypeScript 6;
+# `pnpm contract:check` and `pnpm typecheck` cover its output. Remove when it supports 6.
+peerDependencyRules:
+  allowedVersions:
+    "openapi-typescript>typescript": "6"

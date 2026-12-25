@@ -1,0 +1,47 @@
+# The contract between the app and the server. Edit this file first, then run
+# `pnpm contract:generate` and commit the regenerated src/schema.ts with it.
+openapi: 3.1.0
+info:
+  title: NextGen API
+  version: 0.0.0
+  description: API for the NextGen personal study app.
+servers:
+  - url: /
+    description: The server that hosts the API. Its address is set in the app's configuration.
+
+# Every endpoint needs the device token unless it opts out with `security: []`, so a new endpoint
+# cannot be left open by accident.
+security:
+  - deviceToken: []
+
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      summary: Check that the server is running
+      security: []
+      responses:
+        "200":
+          description: The server is running.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+
+components:
+  securitySchemes:
+    deviceToken:
+      type: http
+      scheme: bearer
+      description: >-
+        Long-lived token the server issues when the phone is paired. It can be revoked on the
+        server. See ADR 0004.
+  schemas:
+    Health:
+      type: object
+      additionalProperties: false
+      required: [status]
+      properties:
+        status:
+          type: string
+          const: ok

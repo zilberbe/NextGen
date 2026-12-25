@@ -1,0 +1,11 @@
+# Lint rules for openapi.yaml. See https://redocly.com/docs/cli/rules
+telemetry: off
+
+extends:
+  - recommended-strict
+
+rules:
+  # Private project with no license.
+  info-license: off
+  # GET /health takes no input and no token, so it has no client errors to describe.
+  operation-4xx-response: off
