@@ -18,6 +18,8 @@ function formatterFor(timeZone: string): Intl.DateTimeFormat {
       timeZone,
       calendar: "gregory",
       numberingSystem: "latn",
+      // Years before 1 come back as positive numbers; only the era tells them apart.
+      era: "short",
       year: "numeric",
       month: "2-digit",
       day: "2-digit",
@@ -31,7 +33,8 @@ function formatterFor(timeZone: string): Intl.DateTimeFormat {
  * The calendar date of `instant` in `timeZone` (an IANA name such as "Asia/Jerusalem").
  * Uses the time zone's rules, including daylight saving time, and never the device's own zone.
  *
- * @throws RangeError if `timeZone` is not a valid IANA time zone or `instant` is an invalid Date.
+ * @throws RangeError if `timeZone` is not a valid IANA time zone, `instant` is an invalid Date,
+ *   or the date falls outside the years 1 to 9999 (which "YYYY-MM-DD" cannot hold).
  */
 export function calendarDate(instant: Date, timeZone: string): CalendarDate {
   if (Number.isNaN(instant.getTime())) {
@@ -43,5 +46,10 @@ export function calendarDate(instant: Date, timeZone: string): CalendarDate {
     if (value === undefined) throw new RangeError(`calendarDate: missing ${type}`);
     return value;
   };
-  return `${part("year")}-${part("month")}-${part("day")}` as CalendarDate;
+  const year = part("year");
+  if (part("era") !== "AD" || year.length > 4) {
+    throw new RangeError(`calendarDate: year outside 1-9999: ${instant.toISOString()}`);
+  }
+  // Pad to four digits so the dates also sort correctly as strings ("0999" before "2026").
+  return `${year.padStart(4, "0")}-${part("month")}-${part("day")}` as CalendarDate;
 }
