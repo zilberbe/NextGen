@@ -68,4 +68,14 @@ describe("calendarDate", () => {
     expect(() => calendarDate(at("2026-12-17T12:00:00.000Z"), "Not/AZone")).toThrow(RangeError);
     expect(() => calendarDate(new Date(Number.NaN), JERUSALEM)).toThrow(RangeError);
   });
+
+  it("pads the year to four digits", () => {
+    expect(calendarDate(at("0999-06-15T12:00:00.000Z"), "UTC")).toBe("0999-06-15");
+  });
+
+  it("rejects dates outside the years 1 to 9999", () => {
+    // Year -100 would otherwise come back as "101", and year 10000 does not fit "YYYY".
+    expect(() => calendarDate(at("-000100-06-15T12:00:00.000Z"), "UTC")).toThrow(RangeError);
+    expect(() => calendarDate(at("+010000-06-15T12:00:00.000Z"), "UTC")).toThrow(RangeError);
+  });
 });
