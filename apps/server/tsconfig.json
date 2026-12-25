@@ -1,0 +1,16 @@
+// The server runs its TypeScript source directly with Node's built-in type stripping, so there is
+// no build step and tsc only typechecks (see the notes in packages/core/tsconfig.json).
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "types": ["node"],
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "noEmit": true
+  },
+  "include": ["src", "vitest.config.ts"]
+}

@@ -37,7 +37,15 @@ pnpm install
 
 ## Run
 
-To be filled in as the apps are added in M0.
+The server, on http://127.0.0.1:3000 by default:
+
+```sh
+pnpm --filter @nextgen/server dev
+```
+
+It works without any settings. To change them, copy `apps/server/.env.example` to `apps/server/.env` and fill in values; `.env` is never committed.
+
+The mobile app will be added in M0 item 6.
 
 ## Test and check
 

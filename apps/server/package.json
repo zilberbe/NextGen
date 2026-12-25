@@ -1,0 +1,23 @@
+{
+  "name": "@nextgen/server",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Fastify API: sync, text extraction and AI generation",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env src/main.ts",
+    "start": "node --env-file-if-exists=.env src/main.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "fastify": "^5.12.10"
+  },
+  "devDependencies": {
+    "@nextgen/api-contract": "workspace:*",
+    "@types/node": "^26.6.12",
+    "ajv": "^8.20.0",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  }
+}
