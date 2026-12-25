@@ -45,9 +45,9 @@ ESLint stays on 9.x and TypeScript on 6.0.x for now: `eslint-plugin-react` and `
 
 ### 3. `packages/core` scaffold
 
-- [ ] Package with Vitest set up and a `src/index.ts` that exports domain types only (no logic yet)
-- [ ] Add `ts-fsrs` as a dependency and write one smoke test that schedules a card, to prove the library builds and runs in this setup
-- [ ] Time helpers placeholder with a first test that pins the time zone (`Asia/Jerusalem`) and crosses a DST change. This sets the pattern for the M5 streak tests.
+- [x] Package with Vitest set up and a `src/index.ts` that exports domain types only (no logic yet)
+- [x] Add `ts-fsrs` as a dependency and write one smoke test that schedules a card, to prove the library builds and runs in this setup
+- [x] Time helpers placeholder with a first test that pins the time zone (`Asia/Jerusalem`) and crosses a DST change. This sets the pattern for the M5 streak tests.
 
 **Acceptance:** `pnpm --filter core test` passes and the package is importable from `apps/mobile` and `apps/server`.
 
