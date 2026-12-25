@@ -1,5 +1,7 @@
-// Domain types for the entities in the spec's data model. Types only for now: scheduling,
-// queue, streak and XP logic arrive with M4 and M5.
+// Public API of @nextgen/core: domain types for the entities in the spec's data model, and the
+// time helpers. Scheduling, queue, streak and XP logic arrive with M4 and M5.
+
+export { calendarDate, type CalendarDate } from "./time.ts";
 
 declare const brand: unique symbol;
 
