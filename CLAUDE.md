@@ -44,7 +44,7 @@ Fill in during M0 scaffolding and keep current whenever commands change.
 
 - Install: `pnpm install` (Node 26, pnpm pinned in `packageManager`)
 - Run app (Android emulator/device): TBD
-- Run server: TBD
+- Run server: `pnpm --filter @nextgen/server dev` (restarts on changes; settings in `apps/server/.env`, names in `.env.example`)
 - Run tests: `pnpm test` (all workspaces); `pnpm typecheck`
 - API contract: after editing `packages/api-contract/openapi.yaml`, run `pnpm contract:generate` and commit the regenerated types; `pnpm contract:check` lints the contract and fails if they are stale (also part of `pnpm test`)
 - Lint/format: `pnpm lint`, `pnpm format`, `pnpm format:check`

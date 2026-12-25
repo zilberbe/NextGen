@@ -62,13 +62,13 @@ ESLint stays on 9.x and TypeScript on 6.0.x for now: `eslint-plugin-react` and `
 
 ### 5. `apps/server` skeleton
 
-- [ ] Fastify app with `GET /health`, typed from `packages/api-contract`
-- [ ] Config read from environment variables only; a committed `.env.example` holds names and no values
-- [ ] Logger configured to drop request bodies ([ADR 0004](../adr/0004-auth-and-privacy.md))
+- [x] Fastify app with `GET /health`, typed from `packages/api-contract`
+- [x] Config read from environment variables only; a committed `.env.example` holds names and no values
+- [x] Logger configured to drop request bodies ([ADR 0004](../adr/0004-auth-and-privacy.md)). Headers and query strings are dropped too.
 - [ ] Postgres connection and a migration tool (for example `node-pg-migrate`) with one empty initial migration
 - [ ] **LLM provider interface** with a **fake provider** that returns recorded responses from fixture files. The real provider is not written in M0.
 - [ ] **Privacy guard test:** a test that runs a request through the provider interface and asserts the outgoing payload has no name or profile fields. In M0 it runs against the fake provider and is a placeholder for the real check.
-- [ ] API tests with Vitest and `fastify.inject`, plus one test that validates `/health` against the OpenAPI contract
+- [x] API tests with Vitest and `fastify.inject`, plus one test that validates `/health` against the OpenAPI contract
 
 **Acceptance:** `pnpm --filter server test` passes against a Postgres instance, both locally and in CI.
 
