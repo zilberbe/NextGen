@@ -53,10 +53,10 @@ ESLint stays on 9.x and TypeScript on 6.0.x for now: `eslint-plugin-react` and `
 
 ### 4. `packages/api-contract` skeleton
 
-- [ ] `openapi.yaml` (OpenAPI 3.1) with `GET /health` and the device-token security scheme from [ADR 0004](../adr/0004-auth-and-privacy.md) declared, but not used by any endpoint yet
-- [ ] Type generation (`openapi-typescript`) into a generated file that is committed or built, decided once and written down
-- [ ] Contract lint (Redocly or Spectral) as a script
-- [ ] CI check that the generated types are up to date with the spec
+- [x] `openapi.yaml` (OpenAPI 3.1) with `GET /health` and the device-token security scheme from [ADR 0004](../adr/0004-auth-and-privacy.md) declared, but not used by any endpoint yet
+- [x] Type generation (`openapi-typescript`) into a generated file that is committed or built, decided once and written down. **Decision:** committed, as `src/schema.ts`, so contract changes show up in PR diffs and nothing has to be built before typechecking.
+- [x] Contract lint (Redocly) as a script
+- [ ] CI check that the generated types are up to date with the spec. The script exists (`pnpm contract:check`, also part of `pnpm test`); it runs in CI once item 8 adds the workflow.
 
 **Acceptance:** changing `openapi.yaml` without regenerating fails CI.
 

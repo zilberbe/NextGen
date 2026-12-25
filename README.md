@@ -50,6 +50,16 @@ pnpm test
 
 Each script runs across all workspaces. `typecheck` and `test` first check that every workspace package defines both scripts, so no package can skip them.
 
+### Changing the API contract
+
+Edit `packages/api-contract/openapi.yaml`, then regenerate the TypeScript types and commit both files:
+
+```sh
+pnpm contract:generate
+```
+
+`pnpm contract:check` lints the contract and fails if the generated types are out of date. It also runs as part of `pnpm test`.
+
 ## Contributing
 
 Never commit to `main`: work on a branch and open a pull request. Every PR is reviewed and CI must pass. Commit messages use [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `test:`, `tech:`).

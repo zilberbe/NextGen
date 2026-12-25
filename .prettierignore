@@ -5,3 +5,6 @@ pnpm-lock.yaml
 
 # Docs are edited by hand; formatting would rewrap the spec and plan
 docs/**/*.md
+
+# Generated from openapi.yaml; the freshness check compares it with the raw generator output
+packages/api-contract/src/schema.ts
